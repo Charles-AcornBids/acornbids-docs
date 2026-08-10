@@ -1,40 +1,72 @@
 ---
 id: saved-searches
-title: Saved searches
+title: Build a saved search that holds up
+description: A practical method for combining keywords, questions, and procurement filters.
 sidebar_position: 3
 ---
 
-Saved searches let your team turn one-off filtering into repeatable market coverage.
+A saved search should represent a market your team wants to cover repeatedly. If its logic changes every time someone opens it, it is still an experiment. If it returns a manageable mix of likely fits and useful edge cases, it is ready to become part of your routine.
 
-## When to create a saved search
+## Start with buyer language
 
-Create a saved search when you want to monitor:
+Think about how a contracting officer would describe the work, not only how your company describes itself. Product names and marketing categories are often less useful than the plain language found in a scope of work.
 
-- A customer or agency
-- A capability area
-- A contract vehicle or program
-- A geography
-- A set-aside category
-- A keyword pattern your team qualifies often
-
-## Build a useful saved search
-
-1. Start broad enough to avoid missing relevant opportunities.
-2. Add exclusion terms only when the results are consistently noisy.
-3. Use date and opportunity-type filters for the review cadence your team actually follows.
-4. Add questions after the saved search is stable.
-5. Turn on alerts only after the search quality is acceptable.
-
-## Naming pattern
-
-Use names that make ownership and intent clear:
+Suppose your team installs audiovisual systems. A first keyword expression might be:
 
 ```text
-[Customer or market] - [Capability] - [Review cadence]
+("audio visual" OR audiovisual OR "video conferencing")
+AND (installation OR integration OR upgrade)
 ```
 
-Examples:
+Quoted phrases keep multiword concepts together. `OR` covers common alternatives. `AND` adds a condition that should be present. Use `NOT` carefully; the same word can appear in an otherwise relevant solicitation.
 
-- `DHS - Cybersecurity - Weekly`
-- `Louisiana - Workforce Grants - Daily`
-- `DoD - Facilities Maintenance - Capture Review`
+## Add procurement filters with restraint
+
+The saved-search builder lets you narrow by agencies, offices, opportunity types, set-asides, NAICS codes, PSC codes, dates, and status. These filters are valuable, but each one can remove a good result.
+
+Start with filters you can defend. If you know the team can only serve three states, geography is a real boundary. If past buyers have used several adjacent classification codes, choosing a single NAICS code is probably too strict.
+
+## Let questions handle messy distinctions
+
+Keywords are good at finding language. They are less good at deciding whether that language describes the main requirement.
+
+For the audiovisual example, add a question such as:
+
+```text
+Yes/No: Is the primary scope the design, installation, integration, or upgrade of an audiovisual or video-conferencing system?
+```
+
+Then add an answer condition if you want the saved search to show only `Yes` results. This keeps an opportunity in view long enough for AcornBids to read the source before the more meaningful filter is applied.
+
+See [Write questions that are easy to filter](/docs/question-filters) for patterns that work well here.
+
+## Test before you automate
+
+Review a sample of matches before turning on nightly generation or email alerts. Include borderline results, not just the first obvious wins.
+
+Keep a short note of what you find:
+
+| Result | What to change |
+| --- | --- |
+| Relevant work is missing | Add buyer language or loosen a structural filter. |
+| The same unrelated scope keeps appearing | Add a careful exclusion or a fit question. |
+| Matches are good but too numerous | Add an answer condition or a defensible procurement filter. |
+| Answers are vague | Rewrite the question before changing the search. |
+
+Change one part at a time. Otherwise it is hard to know whether the improvement came from a keyword, a question, or a classic filter.
+
+## Name it for the next person
+
+Use a name that makes the market and purpose obvious. Good names sound like working views, not folders:
+
+- `VA medical AV upgrades`
+- `New England custodial — prime contracts`
+- `DHS cloud security — weekly review`
+
+The optional description is a good place to record an important boundary, such as excluded work, service territory, or who reviews the search.
+
+## Know when to split a search
+
+Split one search into two when the same result set needs different questions, different owners, or different review habits. A general IT search that mixes help-desk staffing with cloud modernization will usually be harder to qualify than two focused searches.
+
+The goal is not the fewest saved searches. It is a set your team can understand, review, and improve without reverse-engineering the logic each week.

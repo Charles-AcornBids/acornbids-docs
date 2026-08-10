@@ -7,14 +7,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 // Keep unpublished docs here so they can be restored without moving files.
 // To turn a guide back on, remove it from this list and add it to sidebars.ts.
 const hiddenDocs = [
-  'alerts.mdx',
   'billing.mdx',
-  'custom-opportunities.mdx',
-  'getting-started.mdx',
-  'opportunities.mdx',
   'pipeline.mdx',
   'release-notes.mdx',
-  'saved-searches.mdx',
   'team-and-account.mdx',
 ];
 
@@ -80,7 +75,7 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'helpSidebar',
           position: 'left',
-          label: 'Questions and Answers',
+          label: 'Help center',
         },
         {
           href: 'https://app.acornbids.com',
@@ -97,7 +92,15 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Questions and Answers',
+              label: 'Start here',
+              to: '/docs/getting-started',
+            },
+            {
+              label: 'Saved searches',
+              to: '/docs/saved-searches',
+            },
+            {
+              label: 'Questions and answers',
               to: '/docs/questions-and-answers',
             },
           ],

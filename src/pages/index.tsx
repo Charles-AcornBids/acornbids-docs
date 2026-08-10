@@ -2,5 +2,5 @@ import type {ReactNode} from 'react';
 import {Redirect} from '@docusaurus/router';
 
 export default function Home(): ReactNode {
-  return <Redirect to="/docs/questions-and-answers" />;
+  return <Redirect to="/docs/getting-started" />;
 }

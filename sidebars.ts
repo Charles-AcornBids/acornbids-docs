@@ -13,9 +13,29 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
  Create as many sidebars as you want.
  */
 const sidebars: SidebarsConfig = {
-  // Restore hidden pages by removing them from hiddenDocs in docusaurus.config.ts
-  // and adding their doc ids back into this sidebar.
-  helpSidebar: ['questions-and-answers'],
+  helpSidebar: [
+    'getting-started',
+    {
+      type: 'category',
+      label: 'Find opportunities',
+      items: ['opportunities', 'saved-searches'],
+    },
+    {
+      type: 'category',
+      label: 'Qualify opportunities',
+      items: [
+        'questions-and-answers',
+        'question-filters',
+        'reviewing-answers',
+        'qualification-workflow',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Stay organized',
+      items: ['alerts', 'bookmarks', 'custom-opportunities'],
+    },
+  ],
 };
 
 export default sidebars;
