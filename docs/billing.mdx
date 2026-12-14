@@ -1,24 +1,23 @@
 ---
 id: billing
-title: Billing
-sidebar_position: 9
+title: "Plan and question allowance"
+description: "Check how many AI questions are in use and find payment methods and invoices."
 ---
 
-Billing pages help administrators review plan status, payment details, and account limits.
+import Picture from '@site/src/components/Picture';
 
-## What admins should check
+Open [Billing & Plan](https://app.acornbids.com/settings/billing) or choose **Billing** in Settings. The **Current plan** panel shows the plan and subscription status. Available controls depend on the plan and your access.
 
-- Current plan
-- Renewal or billing status
-- Seat usage
-- Payment method status
-- Any custom plan terms that apply to the organization
+## Check available questions
 
-## When to contact support
+Read **Active AI questions** as the number in use out of the plan’s allowance. In the example below, four of ten questions are in use, leaving room for six more.
 
-Contact AcornBids if:
+<Picture file="billing.png" width={590} caption="This sample workspace has a legacy plan. Your workspace may show a different allowance." />
 
-- A signup link does not match the expected plan
-- A payment method is not accepted
-- Seat limits do not match your agreement
-- Your organization needs a custom plan
+Before adding a question, open [Questions](https://app.acornbids.com/insights) and check whether an existing prompt already asks for the same fact. You can [reuse it on another search](./questions-and-answers.mdx).
+
+## Find an invoice or change a plan
+
+If you manage billing, select **Payment methods & invoices** when available to open the billing portal. If your plan allows changes to **Active questions**, review the count, displayed price and billing interval before selecting **Update plan**. The count must cover the questions currently in use.
+
+If you see **Your workspace is paused** or the controls you need are unavailable, check with your organization administrator. For help with a custom plan, [contact support](./troubleshooting.mdx).

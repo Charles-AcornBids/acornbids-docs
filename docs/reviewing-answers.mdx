@@ -1,72 +1,41 @@
 ---
 id: reviewing-answers
-title: Review generated answers and citations
-description: A quick quality check for source-backed opportunity answers.
-sidebar_position: 6
+title: "Verify an AI answer"
+description: "Read a source, handle Unknown or incomplete evidence and review an answer as an administrator."
 ---
 
-Generated answers are most useful when they shorten the route to the right source. They should help a reviewer locate a requirement, understand what it says, and decide what needs attention next.
+import Picture from '@site/src/components/Picture';
 
-Here is a quick check you can use on any important answer.
+Select an answer marked **source** on a result card or under **Custom Answers** in the notice. The answer panel shows the question, the answer, any explanation and the quoted evidence. Choose **details** when offered for an answer without a source.
 
-## Read the answer before the citation
+## Read the buyer’s words
 
-The answer should make sense on its own. It should name the requirement, location, date, document, or criterion when the source provides one.
+In this example the answer is **Yes**. Read past the attendance requirement. The visit is on December 10 at 10 a.m. Eastern, but registration closes at least two business days earlier.
 
-`Yes` is technically an answer to a Yes/No question, but it may not be enough for a bid decision. Pair the flag with a text question when your team will need the details.
+<Picture file="evidence.png" width={490} caption="The source names Section 3 and quotes both instructions. The review button appears for administrators." />
 
-For example:
+If multiple sources are available, open each **Source** tab. Compare the document titles and amendment dates. Use **View on SAM.gov** on the notice to check the latest documents. Confirm who must attend, the location and where to send the registration.
 
-```text
-Yes/No: Is there a mandatory site visit?
-Text: State the site-visit date, location, registration process, and attendance rule.
-```
+> Record both the visit and its earlier registration cutoff in [Pipeline](./pipeline.mdx). A calendar entry for the visit alone could leave the team too late to register.
 
-## Open the citation
+## Interpret a missing or uncertain answer
 
-Check that the cited passage actually supports the answer. A useful citation should come from the relevant notice or attachment and should put you close to the language being summarized.
+| Result | Next step |
+| --- | --- |
+| **Unknown** | The evidence is inconclusive. Keep the issue open and check the attachments. |
+| **Evidence incomplete** | Check which documents are missing or unavailable. Read the originals before deciding. |
+| **Waiting for a new answer** | The previous answer is out of date. Run **Generate Answers** on the search. |
+| **Review needed** | Ask an administrator to compare the earlier review with the current question and documents. |
+| **Generation failed** | Check the job status and [retry the remaining answers](./troubleshooting.mdx). |
 
-Be extra careful when the answer concerns:
+**Why this answer** explains the result. If you see **No source citations available**, look up the requirement in the original solicitation before relying on it.
 
-- a deadline or date;
-- a mandatory submission item;
-- eligibility or set-aside status;
-- security, insurance, bonding, or certification;
-- an amendment that may supersede an earlier document.
+## Review or correct an answer as an administrator
 
-For those facts, the source is the final authority.
+Open **Review answer and history** when it appears. Check the current source and any previous versions. Enter the **Reviewed answer** in the question’s format and add a specific **Evidence or reason for the decision**. Include the document and section.
 
-## Watch for scope drift
+<Picture file="review.png" width={440} caption="An administrator can record the supporting passage before choosing Save review." />
 
-An answer can cite a real passage and still answer the wrong question. If you asked about the required staffing level, a passage describing the incumbent's staffing is related but not equivalent. If you asked about mandatory past performance, a general statement that experience will be evaluated may not establish a minimum requirement.
+Use **Yes** or **No** for a Yes/No question, a numeric value for Number, or **YYYY-MM-DD** for Date. Use **Unknown** if you can’t establish the fact.
 
-The answer should preserve distinctions such as:
-
-- required versus preferred;
-- current requirement versus historical background;
-- prime-contractor requirement versus subcontractor language;
-- a buyer's estimate versus a firm quantity;
-- one location versus the complete place of performance.
-
-## Treat “not stated” as useful
-
-When the source does not provide the requested fact, the best answer is often that it is not stated. That is not a failed extraction. It tells you not to base a decision on information the buyer has not supplied.
-
-If the fact matters, the next action may be to read another attachment, review an amendment, or submit a question to the buyer.
-
-## Fix the question when the same problem repeats
-
-One weak answer may need a closer source review. A pattern of weak answers usually means the question needs work.
-
-- If answers are vague, ask for a specific fact or list.
-- If answers mix different concepts, split the question.
-- If incidental mentions become false positives, define the primary scope or add exclusions.
-- If a text answer is hard to filter, add a Yes/No, date, or number question alongside it.
-
-Editing a question affects future answers; it does not rewrite answers that have already been generated. If the meaning changes substantially and you need a clean answer history, create the revised question as a new question.
-
-## Use a higher bar for high-value bids
-
-For early market scanning, a generated answer may be enough to decide what to open. For an active bid, have a person verify every fact that affects compliance, price, schedule, or eligibility.
-
-AcornBids should make that review faster and more traceable. It should not make the source optional.
+**Save review** applies to the organization. Changing the answer moves the earlier citations to history. Automated runs preserve the review while its question and evidence remain current. If AcornBids reports a conflict, reopen the answer and check what changed before retrying.

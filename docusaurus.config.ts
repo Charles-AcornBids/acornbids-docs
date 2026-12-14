@@ -1,82 +1,39 @@
-import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
-
-// Keep unpublished docs here so they can be restored without moving files.
-// To turn a guide back on, remove it from this list and add it to sidebars.ts.
-const hiddenDocs = [
-  'billing.mdx',
-  'pipeline.mdx',
-  'release-notes.mdx',
-  'team-and-account.mdx',
-];
+import guideIndex from './guide-index';
 
 const config: Config = {
   title: 'AcornBids Help Center',
-  tagline: 'Find, qualify, and pursue government opportunities with repeatable AcornBids workflows.',
+  tagline: 'Step-by-step guides to finding, checking and tracking government opportunities.',
   favicon: 'img/logo.svg',
-
-  // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
-  future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
-  },
-
-  // Set the production url of your site here
+  future: {v4: true},
   url: 'https://docs.acornbids.com',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
-
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'AcornBids', // Update this to the GitHub org/user that owns the docs repo.
+  organizationName: 'Charles-AcornBids',
   projectName: 'acornbids-docs',
-
   onBrokenLinks: 'throw',
-
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
-  i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
-  },
-
+  onBrokenAnchors: 'throw',
+  plugins: [guideIndex],
   presets: [
     [
       'classic',
       {
-        docs: {
-          sidebarPath: './sidebars.ts',
-          exclude: hiddenDocs,
-        },
+        docs: {sidebarPath: './sidebars.ts'},
         blog: false,
-        theme: {
-          customCss: './src/css/custom.css',
-        },
+        theme: {customCss: './src/css/custom.css'},
       } satisfies Preset.Options,
     ],
   ],
-
   themeConfig: {
     image: 'img/acornbids-social-card.svg',
-    colorMode: {
-      respectPrefersColorScheme: true,
-    },
+    colorMode: {respectPrefersColorScheme: true},
     navbar: {
-      logo: {
-        alt: 'AcornBids',
-        src: 'img/acornbids-wordmark.png',
-      },
+      title: 'Help Center',
+      logo: {alt: 'AcornBids', src: 'img/wordmark-color.svg', srcDark: 'img/wordmark-white.svg'},
       items: [
-        {
-          type: 'docSidebar',
-          sidebarId: 'helpSidebar',
-          position: 'left',
-          label: 'Help center',
-        },
+        {type: 'search', position: 'right'},
+        {to: '/#guides', label: 'All guides', position: 'right'},
+        {to: '/docs/troubleshooting', label: 'Troubleshooting', position: 'right'},
         {
           href: 'https://app.acornbids.com',
           label: 'Open AcornBids',
@@ -89,43 +46,32 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: 'Docs',
+          title: 'Learn AcornBids',
           items: [
-            {
-              label: 'Start here',
-              to: '/docs/getting-started',
-            },
-            {
-              label: 'Saved searches',
-              to: '/docs/saved-searches',
-            },
-            {
-              label: 'Questions and answers',
-              to: '/docs/questions-and-answers',
-            },
+            {label: 'Your first search', to: '/docs/getting-started'},
+            {label: 'Question examples', to: '/docs/question-examples'},
+            {label: 'All guides', to: '/#guides'},
           ],
         },
         {
-          title: 'Product',
+          title: 'Get help',
           items: [
-            {
-              label: 'Open AcornBids',
-              href: 'https://app.acornbids.com',
-            },
-            {
-              label: 'AcornBids website',
-              href: 'https://acornbids.com',
-            },
+            {label: 'Troubleshooting', to: '/docs/troubleshooting'},
+            {label: 'Sign-in help', to: '/docs/access'},
+            {label: 'Email support', href: 'mailto:support@acornbids.com'},
+          ],
+        },
+        {
+          title: 'AcornBids',
+          items: [
+            {label: 'Open AcornBids', href: 'https://app.acornbids.com'},
+            {label: 'AcornBids website', href: 'https://acornbids.com'},
+            {label: 'Help center updates', to: '/docs/release-notes'},
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} AcornBids.`,
-    },
-    prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      copyright: `© ${new Date().getFullYear()} AcornBids`,
     },
   } satisfies Preset.ThemeConfig,
 };
-
 export default config;

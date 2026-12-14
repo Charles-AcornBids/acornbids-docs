@@ -1,72 +1,34 @@
 ---
 id: saved-searches
-title: Build a saved search that holds up
-description: A practical method for combining keywords, questions, and procurement filters.
-sidebar_position: 3
+title: "Create and edit saved searches"
+description: "Set up a market to monitor, copy an existing search or change the default filters."
 ---
 
-A saved search should represent a market your team wants to cover repeatedly. If its logic changes every time someone opens it, it is still an experiment. If it returns a manageable mix of likely fits and useful edge cases, it is ready to become part of your routine.
+import Picture from '@site/src/components/Picture';
 
-## Start with buyer language
+A saved search keeps your criteria and selected questions together. Opening it again shows the current matches. For an audiovisual installer, that might mean every active notice that includes installation work.
 
-Think about how a contracting officer would describe the work, not only how your company describes itself. Product names and marketing categories are often less useful than the plain language found in a scope of work.
+## Name the search
 
-Suppose your team installs audiovisual systems. A first keyword expression might be:
+Open [Opportunities Search](https://app.acornbids.com/opportunities) and select **Add Search**. Give it a short, specific name such as **Federal AV installation**. Use **Description** to tell teammates what belongs here. To add a tag, type it and press **Enter**.
 
-```text
-("audio visual" OR audiovisual OR "video conferencing")
-AND (installation OR integration OR upgrade)
-```
+<Picture file="name.png" caption="Search Details separates the name your team sees from the optional keywords used to find notices." />
 
-Quoted phrases keep multiword concepts together. `OR` covers common alternatives. `AND` adds a condition that should be present. Use `NOT` carefully; the same word can appear in an otherwise relevant solicitation.
+Leave **Keyword Search** blank if your first test relies on the scope question alone. Add [keywords or industry codes](./classic-filters.mdx) to narrow a broad market.
 
-## Add procurement filters with restraint
+## Choose the questions
 
-The saved-search builder lets you narrow by agencies, offices, opportunity types, set-asides, NAICS codes, PSC codes, dates, and status. These filters are valuable, but each one can remove a good result.
+1. Select **Next**. Under **Custom Questions**, select or [create](./questions-and-answers.mdx) **Is AV installation required?** as **Yes/No** and **List the rooms in scope.** as **Text**.
+2. Turn on **Generate answers nightly** if you want answers kept current during the nightly run even without an email alert.
+3. In **Question Filters**, set installation to **Yes**. Leave the text filter blank so you can read the room list without requiring a particular room.
+4. In **Classic Filters**, add any firm limits, then choose **Create Search**. Open **View Results → Generate Answers**.
 
-Start with filters you can defend. If you know the team can only serve three states, geography is a real boundary. If past buyers have used several adjacent classification codes, choosing a single NAICS code is probably too strict.
+A delivery-only purchase should fall outside this search if its installation answer is **No**. If it still appears, open the answer and [check the source](./reviewing-answers.mdx) before tightening the filter.
 
-## Let questions handle messy distinctions
+## Copy or edit a search
 
-Keywords are good at finding language. They are less good at deciding whether that language describes the main requirement.
+On the search row, open **⋯**. Choose **Copy** to test different criteria under a new name. **Copy ID** just copies the identifier. Choose **Edit** to change the original, then **Save Changes**.
 
-For the audiovisual example, add a question such as:
+<Picture file="menu.png" width={480} caption="The row menu includes Edit, Copy and Create Alert. A search with an existing alert shows Alert Exists." />
 
-```text
-Yes/No: Is the primary scope the design, installation, integration, or upgrade of an audiovisual or video-conferencing system?
-```
-
-Then add an answer condition if you want the saved search to show only `Yes` results. This keeps an opportunity in view long enough for AcornBids to read the source before the more meaningful filter is applied.
-
-See [Write questions that are easy to filter](/docs/question-filters) for patterns that work well here.
-
-## Test before you automate
-
-Review a sample of matches before turning on nightly generation or email alerts. Include borderline results, not just the first obvious wins.
-
-Keep a short note of what you find:
-
-| Result | What to change |
-| --- | --- |
-| Relevant work is missing | Add buyer language or loosen a structural filter. |
-| The same unrelated scope keeps appearing | Add a careful exclusion or a fit question. |
-| Matches are good but too numerous | Add an answer condition or a defensible procurement filter. |
-| Answers are vague | Rewrite the question before changing the search. |
-
-Change one part at a time. Otherwise it is hard to know whether the improvement came from a keyword, a question, or a classic filter.
-
-## Name it for the next person
-
-Use a name that makes the market and purpose obvious. Good names sound like working views, not folders:
-
-- `VA medical AV upgrades`
-- `New England custodial — prime contracts`
-- `DHS cloud security — weekly review`
-
-The optional description is a good place to record an important boundary, such as excluded work, service territory, or who reviews the search.
-
-## Know when to split a search
-
-Split one search into two when the same result set needs different questions, different owners, or different review habits. A general IT search that mixes help-desk staffing with cloud modernization will usually be harder to qualify than two focused searches.
-
-The goal is not the fewest saved searches. It is a set your team can understand, review, and improve without reverse-engineering the logic each week.
+To narrow the list for one review, [refine the results](./results.mdx) and [bookmark the view](./bookmarks.mdx). When you’re happy with the default search, [turn on email alerts](./alerts.mdx).

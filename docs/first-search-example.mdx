@@ -1,0 +1,40 @@
+---
+id: first-search-example
+title: "Try a janitorial search"
+description: "Use a two-question example to decide whether a team needs to register for a site visit."
+---
+
+import Picture from '@site/src/components/Picture';
+import {CopyQuestion} from '@site/src/components/Practice';
+
+Pine Ridge Janitorial wants contracts where cleaning is the main service. The team also needs to know whether it must attend a site visit. Only the first question decides which notices appear.
+
+## Copy this setup
+
+Open **Opportunities Search → Add Search**, name it **Federal janitorial services** and select **Next**. Under **Custom Questions**, create or select these two questions.
+
+<CopyQuestion type="Yes/No" text="Is cleaning the main service?" />
+<CopyQuestion type="Yes/No" text="Is a site visit required?" />
+
+In **Question Filters**, set cleaning to **Yes** and leave the site visit on **Any answer**. If you want the visit date, add **When is the site visit?** as a **Date** question and leave its date condition blank.
+
+<Picture file="conditions.png" width={560} caption="Only the first question has a condition. The other answers still appear on results." />
+
+Continue past **Classic Filters**, select **Create Search**, then **View Results → Generate Answers**. [Follow the full illustrated setup](./getting-started.mdx).
+
+## Compare two matching notices
+
+- **Harbor Federal Center** has **Yes** for cleaning and **Yes** for a site visit. The team needs to confirm how to register.
+- **North Annex** has **Yes** for cleaning and **Unknown** for a visit. This notice stays in view. The reviewer checks the attachments for instructions.
+
+<Picture file="results.webp" caption="The Harbor result shows the cleaning scope, visit requirement and visit date on the same card." />
+
+A renovation with final cleanup would be excluded if its cleaning answer were **No**. [Experiment with these filters](./question-filters.mdx) to see which notices remain.
+
+## Make the call
+
+Open the Harbor result and choose **Is a site visit required?** under **Custom Answers**.
+
+<Picture file="evidence.png" width={475} caption="The buyer requires registration by email at least two business days before the visit." />
+
+Pine Ridge assigns someone to confirm availability and register. The date alone would have missed the earlier cutoff. To keep a list of mandatory visits, [bookmark a filtered view](./bookmarks.mdx).

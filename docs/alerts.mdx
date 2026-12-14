@@ -1,31 +1,42 @@
 ---
 id: alerts
-title: Alerts and following do different jobs
-description: When to use a search alert and when to follow a specific opportunity.
-sidebar_position: 8
+title: "Set up email alerts"
+description: "Get new saved-search matches, follow one solicitation and check the notification inbox."
 ---
 
-AcornBids has two ways to keep you informed by email. Search alerts watch for new opportunities. Following watches an opportunity you already know about.
+import Picture from '@site/src/components/Picture';
 
-## Use a search alert for market coverage
+Use a **search alert** for new opportunities that match your saved criteria. Use **Follow** for changes to a notice you’ve already found. You can do both.
 
-A search alert emails you when a newly posted opportunity matches a saved search. Create one from **Saved Searches** using the bell icon, then choose a daily or weekly frequency.
+## Get new matches by email
 
-If the saved search has questions, the email includes generated answers. That makes an alert more useful than a list of titles: you can see why a result may matter before opening it.
+1. Open [Opportunities Search](https://app.acornbids.com/opportunities). Find the saved search and open **⋯ → Create Alert**. If you see **Alert Exists**, open **Alerts → Search Alerts** to manage it.
+2. Enter a recognizable **Alert Name**. Choose **Daily** for frequent review or **Weekly** for a roundup.
+3. Select **Create Alert** and open [Alerts](https://app.acornbids.com/alerts) to confirm the name, frequency and active status. AcornBids checks for matches after the overnight update.
 
-Do not create the alert the moment you create the search. Review a sample first. An email will not rescue a noisy search; it will simply deliver the noise more often.
+<Picture file="alert.webp" width={480} caption="This example sends a weekly email for Federal janitorial services." />
 
-Daily alerts work well for markets with short response windows or frequent postings. Weekly alerts are better for slower markets and searches used for broader planning.
+## Change frequency or pause email
 
-## Follow an opportunity for changes
+In **Search Alerts**, choose the frequency on the alert card. Use the switch to pause or resume that alert. The settings icon beside the switch opens two options.
 
-Use **Follow** on an opportunity detail view when updates to that specific notice matter. Following can notify you about changes such as amendments, deadline extensions, status changes, or award notices.
+- **Skip email if no new results** keeps the inbox quiet when nothing new matched.
+- **Include AI answers in email** adds available answers to the email.
 
-Follow an opportunity when your team is actively reviewing it, waiting for an amendment, or needs to know if the response window moves. You do not need to follow every result from an alert.
+<Picture file="settings.png" caption="The green switch means the alert is active. The settings icon opens the email options." />
 
-## A simple rule
+If you only need answers kept up to date, edit the saved search. Under **Custom Questions**, turn on **Generate answers nightly** and select **Save Changes**. This works even without an email alert.
 
-- **Search alert:** Tell me when something new enters this market.
-- **Follow:** Tell me when this particular opportunity changes.
+## Follow an individual notice
 
-You can manage both from **Alerts**. Pause or remove notifications that no longer support a decision. A short, trusted alert list is easier to act on than a long one everyone learns to ignore.
+Open the opportunity title and select **Follow**. Check for **Following**. Under **Alerts → Followed Opportunities**, locate the notice and choose its frequency. Updates can include deadline extensions, amendments, award notices and status changes.
+
+<Picture file="followed.png" caption="Followed Opportunities has its own frequency and status controls for each notice." />
+
+## Check the inbox
+
+Open **Alerts → Inbox** to see recorded notifications. The title opens the federal notice on SAM.gov. Choose **Mark read** if you have already reviewed it. If an entry says **Email delivery failed**, [contact support](./troubleshooting.mdx) with the notice ID and time.
+
+<Picture file="inbox.png" caption="An unread match shows the opportunity title and the reason it appeared." />
+
+A search alert only tells you about new matches. Always check the issuing agency’s latest documents before relying on an emailed deadline.

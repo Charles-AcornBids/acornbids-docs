@@ -1,116 +1,40 @@
 ---
 id: question-filters
-title: Write questions that are easy to filter
-description: Turn company-specific bid criteria into useful Yes/No, number, date, and text answers.
-sidebar_position: 5
+title: "Use question filters"
+description: "Use a Yes/No, Text, Number or Date condition and try the filters on sample notices."
 ---
 
-The most useful AcornBids questions do two jobs: they produce an answer a reviewer can understand, and they produce a value the opportunity list can filter reliably.
+import Picture from '@site/src/components/Picture';
+import {FilterPractice} from '@site/src/components/Practice';
 
-That starts with choosing the right answer type.
+A selected question gives you an answer to read. Adding a condition makes that answer a requirement for showing the notice. Every active condition must match.
 
-## Use Yes/No for a real dividing line
+## Set a condition
 
-A Yes/No question works best when two reviewers would reach the same answer from the same source.
+1. Open **Opportunities Search**. Choose **⋯ → Edit** on the search.
+2. Under **Custom Questions**, check the questions you want to use.
+3. Open **Question Filters**. For **Is cleaning the main service?** select **Yes**. For **Is a site visit required?** keep **Any answer**.
+4. Continue to **Classic Filters** and choose **Save Changes**. Open **View Results** and run **Generate Answers** for new questions.
 
-```text
-Does the solicitation require a mandatory site visit?
-```
+<Picture file="conditions.png" width={560} caption="The first question limits results to cleaning work. The second question provides context for the reviewer." />
 
-```text
-Is the primary scope commercial janitorial service?
-```
+## Try the filters here
 
-The first checks for a stated requirement. The second classifies fit, but still gives the question a clear boundary. If the scope includes cleaning only as a minor task inside a large facilities contract, the answer should be No.
+Change **Site visit required** to **Yes**. North Annex drops out because its answer is **Unknown**. Set **Cleaning is the main service** to **Any answer** and the lobby renovation appears. These four fictional notices let you experiment without changing your workspace.
 
-Avoid turning a complicated judgment into a Yes/No field:
+<FilterPractice />
 
-```text
-Is this a good opportunity for us?
-```
+## Choose the comparison
 
-That answer depends on your capacity, pricing, strategy, and relationships. The source cannot settle it.
+| Type | Available condition | Example |
+| --- | --- | --- |
+| Yes/No | Yes, No or Any answer | Keep work requiring installation |
+| Number | Equal to, Greater than, Less than | More than 1 building |
+| Date | On, After, Before | Visits after a travel blackout |
+| Text | Contains | A required forms list mentioning “SF 1449” |
 
-## Use a number when the number changes the decision
+**No** requires a negative answer. **Unknown** and unanswered notices won’t pass either a Yes or a No condition. Clear the condition if either could still be a lead.
 
-Number questions are helpful for facts you will compare across many opportunities:
+## Try a change without editing the search
 
-```text
-How many full-time on-site staff does the solicitation require?
-```
-
-```text
-How many past-performance examples must an offeror submit?
-```
-
-Ask for one unit at a time. `How large is the contract?` could refer to dollars, locations, staff, square footage, or period of performance. A precise unit gives you an answer you can filter with `greater than`, `less than`, or `equal to`.
-
-If the source does not state a number, the answer should remain unstated rather than being estimated.
-
-## Use a date for one named milestone
-
-Date questions should identify the event, not ask for every date in the notice.
-
-```text
-What is the deadline for submitting questions to the buyer?
-```
-
-```text
-What is the mandatory site-visit date?
-```
-
-Amendments can change procurement dates. Open the citation and confirm the latest source before relying on a date for a submission calendar.
-
-## Use text when the details matter
-
-Text is the right choice for requirements that need explanation:
-
-```text
-State the minimum past-performance requirements.
-```
-
-```text
-List the documents that must be submitted with the proposal.
-```
-
-```text
-State the place or places of performance.
-```
-
-Text answers are valuable for review, but a broad text field can be awkward to filter. When a criterion needs both a flag and an explanation, use a pair:
-
-```text
-Yes/No: Does the solicitation require bonding?
-Text: State the bonding requirements.
-```
-
-The first question filters the list. The second tells the reviewer what the requirement is.
-
-## Put exclusions in the question when they matter
-
-Some capabilities share language with work you do not pursue. Name that boundary directly.
-
-```text
-Is the primary scope the design or integration of a custom embedded,
-electronic, or electromechanical product? Answer No for off-the-shelf
-equipment purchases, standard IT services, and routine maintenance.
-```
-
-This is clearer than asking whether an opportunity `involves electronics`, which would match far too much.
-
-Do not add a paragraph of edge cases to every question. Use exclusions when they resolve a recurring ambiguity you have actually seen in results.
-
-## Test the filter, not just the wording
-
-Run a new question across a small set of good, bad, and borderline opportunities. Then inspect the answers and citations.
-
-A question is ready to use as a saved-search condition when:
-
-- the expected matches land on the same side of the filter;
-- obvious misses are rejected for the right reason;
-- borderline answers cite enough source material for a person to check them;
-- missing information is not silently turned into a positive match.
-
-If the results are inconsistent, tighten the subject, name the unit, or split one question into two. More instructions are not always the answer; often the question is simply trying to decide too many things at once.
-
-For a broader guide to question design, see [Questions and Answers](/docs/questions-and-answers).
+In **View Results → Filter Results → Question Answers**, adjust a condition. For a typed value, use **Apply** when shown. **Clear All** restores the saved defaults. [Bookmark the view](./bookmarks.mdx) to keep your temporary choices.
